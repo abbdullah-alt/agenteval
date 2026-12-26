@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+.agenteval/
+dashboard/node_modules/
+dashboard/dist/
+.env
+.env.local
+.DS_Store
