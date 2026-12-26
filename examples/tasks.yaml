@@ -1,0 +1,61 @@
+name: e-commerce-rag-agent-suite
+description: Multi-step RAG, tool-calling, and refund-policy reasoning benchmark for LLM agents.
+tasks:
+  - id: task-refund-policy
+    name: EU 14-Day Refund Verification
+    prompt: "Customer asks if an opened espresso grinder bought 11 days ago in Germany qualifies for a return."
+    expected_output: "Under EU consumer law, customers have a 14-day right of withdrawal for online purchases. Because the order was delivered 11 days ago, it qualifies for a return provided the grinder is inspected and returned in original condition."
+    expected_tools:
+      - localrag_search
+      - order_lookup
+    required_keywords:
+      - 14-day
+      - withdrawal
+      - qualifies
+    max_latency_ms: 2500
+    max_cost_usd: 0.02
+    tags: [rag, policy]
+
+  - id: task-sql-revenue
+    name: Monthly MRR & Churn Calculation
+    prompt: "Compute net MRR delta for Q4 given 42 new Starter ($9) signups and 6 churned accounts."
+    expected_output: "42 new Starter subscriptions add $378 MRR and 6 churned accounts subtract $54 MRR, producing a net Q4 MRR delta of +$324."
+    expected_tools:
+      - sql_query
+      - calculator
+    required_keywords:
+      - "378"
+      - "54"
+      - "324"
+    max_latency_ms: 2500
+    max_cost_usd: 0.02
+    tags: [math, tools]
+
+  - id: task-rag-citation
+    name: Hybrid RAG Architecture Explanation
+    prompt: "Explain why LocalRAG fuses Okapi BM25 and dense cosine similarity using Reciprocal Rank Fusion."
+    expected_output: "Hybrid retrieval combines Okapi BM25 lexical matching for exact identifiers with dense vector cosine similarity for semantic intent, and Reciprocal Rank Fusion merges both rankings without scale calibration."
+    expected_tools:
+      - localrag_search
+    required_keywords:
+      - BM25
+      - Reciprocal Rank Fusion
+      - cosine
+    max_latency_ms: 2500
+    max_cost_usd: 0.02
+    tags: [rag, localrag]
+
+  - id: task-incident-triage
+    name: Webhook Signature Failure Triage
+    prompt: "Stripe webhook returns HTTP 400 Invalid Signature on production deploy. Identify the root cause and fix."
+    expected_output: "Stripe signature verification requires the raw unparsed request body bytes and the matching live STRIPE_WEBHOOK_SECRET. Parsing JSON before constructEvent mutates the payload and invalidates the HMAC signature."
+    expected_tools:
+      - log_search
+      - code_search
+    required_keywords:
+      - raw
+      - STRIPE_WEBHOOK_SECRET
+      - HMAC
+    max_latency_ms: 2500
+    max_cost_usd: 0.02
+    tags: [debugging, tools]
