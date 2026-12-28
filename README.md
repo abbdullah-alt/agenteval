@@ -74,7 +74,3 @@ docker compose up --build
 ```bash
 pytest -v
 ```
-
-## License
-
-MIT
